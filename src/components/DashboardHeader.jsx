@@ -4,7 +4,7 @@ const DashboardHeader = () => {
 
       {/* Left: Title + subtitle */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+        {/* <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1> */}
         <p className="text-sm text-gray-500 mt-1">
           Welcome back, your wealth is growing at{" "}
           <span className="text-green-500 font-semibold">12.4%</span>{" "}
