@@ -3,7 +3,7 @@ import TransactionFilterBar from "../components/TransactionFilterBar";
 import TransactionTable from "../components/TransactionTable";
 import TransactionSummaryCards from "../components/TransactionSummaryCards";
 
-const Transactions = () => {
+const Transactions = ({ searchQuery = "" }) => {
   const [filters, setFilters] = useState({
     date: "Last 30 Days",
     method: "All Methods",
@@ -26,6 +26,7 @@ const Transactions = () => {
       />
       <TransactionTable
         filters={filters}
+        searchQuery={searchQuery}
         onFilteredChange={handleFilteredChange}
       />
       <TransactionSummaryCards />

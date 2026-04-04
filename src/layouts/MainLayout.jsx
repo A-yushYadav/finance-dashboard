@@ -6,16 +6,25 @@ import Transactions from "../pages/Transactions";
 import Insights from "../pages/Insights";
 import Settings from "../pages/Settings";
 
-const pageMap = {
-  Dashboard: <Dashboard />,
-  Transactions: <Transactions />,
-  Insights: <Insights />,
-  Settings: <Settings />,
-};
-
 const MainLayout = () => {
   const [activePage, setActivePage] = useState("Dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [role, setRole] = useState("Admin"); // "Admin" | "Viewer"
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Reset search when page changes
+  const handlePageChange = (page) => {
+    setActivePage(page);
+    setSearchQuery("");
+    setSidebarOpen(false);
+  };
+
+  const pageMap = {
+    Dashboard: <Dashboard />,
+    Transactions: <Transactions searchQuery={searchQuery} />,
+    Insights: <Insights />,
+    Settings: <Settings />,
+  };
 
   return (
     <div className="flex h-screen bg-gray-100 overflow-hidden">
@@ -35,10 +44,8 @@ const MainLayout = () => {
       >
         <Sidebar
           activePage={activePage}
-          setActivePage={(page) => {
-            setActivePage(page);
-            setSidebarOpen(false);
-          }}
+          setActivePage={handlePageChange}
+          role={role}
         />
       </div>
 
@@ -47,6 +54,10 @@ const MainLayout = () => {
         <Navbar
           activePage={activePage}
           onMenuClick={() => setSidebarOpen(!sidebarOpen)}
+          role={role}
+          onRoleChange={setRole}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
         />
         <div className="flex-1 p-4 md:p-6 overflow-auto">
           {pageMap[activePage]}

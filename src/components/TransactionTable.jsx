@@ -37,19 +37,27 @@ const ALL_TRANSACTIONS = [
 
 const getDateThreshold = (label) => ({ "Last 7 Days": 7, "Last 30 Days": 30, "Last 3 Months": 90, "Last 6 Months": 180, "This Year": 365 }[label] ?? 30);
 
-const TransactionTable = ({ filters, onFilteredChange }) => {
+const TransactionTable = ({ filters, searchQuery = "", onFilteredChange }) => {
   const [currentPage, setCurrentPage] = useState(1);
 
   const filtered = useMemo(() => {
     setCurrentPage(1);
     const days = getDateThreshold(filters.date);
+    const q = searchQuery.trim().toLowerCase();
     return ALL_TRANSACTIONS.filter((tx) => {
       const dateOk = tx.daysAgo <= days;
       const methodOk = filters.method === "All Methods" || tx.rawMethod === filters.method;
       const catOk = filters.category === "All Categories" || tx.category === filters.category;
-      return dateOk && methodOk && catOk;
+      const searchOk = !q || (
+        tx.name.toLowerCase().includes(q) ||
+        tx.category.toLowerCase().includes(q) ||
+        tx.rawMethod.toLowerCase().includes(q) ||
+        tx.tag.toLowerCase().includes(q) ||
+        tx.amount.toLowerCase().includes(q)
+      );
+      return dateOk && methodOk && catOk && searchOk;
     });
-  }, [filters]);
+  }, [filters, searchQuery]);
 
   // Notify parent whenever filtered list changes so export always has current data
   useEffect(() => {
@@ -83,7 +91,11 @@ const TransactionTable = ({ filters, onFilteredChange }) => {
         </div>
 
         {paginated.length === 0 ? (
-          <div className="py-16 text-center text-gray-400 text-sm">No transactions found for the selected filters.</div>
+          <div className="py-16 text-center text-gray-400 text-sm">
+            {searchQuery
+              ? `No transactions found for "${searchQuery}".`
+              : "No transactions found for the selected filters."}
+          </div>
         ) : (
           <div className="divide-y divide-gray-50">
             {paginated.map((tx, index) => {
