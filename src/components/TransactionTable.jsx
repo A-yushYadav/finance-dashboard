@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { UtensilsCrossed, Smartphone, Car, ShoppingBag, Pizza, Zap, Home, Dumbbell, Plane, Coffee, Wifi, Fuel, ChevronLeft, ChevronRight } from "lucide-react";
 
 const PER_PAGE = 8;
@@ -37,7 +37,7 @@ const ALL_TRANSACTIONS = [
 
 const getDateThreshold = (label) => ({ "Last 7 Days": 7, "Last 30 Days": 30, "Last 3 Months": 90, "Last 6 Months": 180, "This Year": 365 }[label] ?? 30);
 
-const TransactionTable = ({ filters }) => {
+const TransactionTable = ({ filters, onFilteredChange }) => {
   const [currentPage, setCurrentPage] = useState(1);
 
   const filtered = useMemo(() => {
@@ -50,6 +50,11 @@ const TransactionTable = ({ filters }) => {
       return dateOk && methodOk && catOk;
     });
   }, [filters]);
+
+  // Notify parent whenever filtered list changes so export always has current data
+  useEffect(() => {
+    if (onFilteredChange) onFilteredChange(filtered);
+  }, [filtered, onFilteredChange]);
 
   const totalPages = Math.ceil(filtered.length / PER_PAGE);
   const paginated = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
