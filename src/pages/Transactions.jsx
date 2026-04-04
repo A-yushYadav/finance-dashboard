@@ -1,21 +1,15 @@
 import TransactionFilterBar from "../components/TransactionFilterBar";
 import TransactionTable from "../components/TransactionTable";
+import TransactionPagination from "../components/TransactionPagination";
+import TransactionSummaryCards from "../components/TransactionSummaryCards";
 
 const Transactions = () => {
   return (
-    <div className="space-y-6">
-
-      {/* Filter Bar */}
+    <div className="flex flex-col gap-3">
       <TransactionFilterBar />
-
-      {/* Transaction Table */}
       <TransactionTable />
-
-      {/* Placeholder for pagination */}
-      <div className="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-center text-gray-300 text-sm">
-        Pagination coming in Step 3...
-      </div>
-
+      <TransactionPagination totalTransactions={124} perPage={5} />
+      <TransactionSummaryCards />
     </div>
   );
 };
