@@ -1,8 +1,21 @@
+import { useState } from "react";
+import InsightsHeader from "../components/InsightsHeader";
+import InsightsCharts from "../components/InsightsCharts";
+import InsightsMiddleRow from "../components/InsightsMiddleRow";
+import InsightsPlatformTable from "../components/InsightsPlatformTable";
+
 const Insights = () => {
+  const [activePeriod, setActivePeriod] = useState("Monthly");
+
   return (
-    <div className="bg-white rounded-2xl p-8 shadow-sm">
-      <h2 className="text-xl font-semibold text-gray-800">Insights</h2>
-      <p className="text-gray-400 text-sm mt-1">Your financial insights will appear here.</p>
+    <div className="flex flex-col gap-4">
+      <InsightsHeader
+        activePeriod={activePeriod}
+        setActivePeriod={setActivePeriod}
+      />
+      <InsightsCharts activePeriod={activePeriod} />
+      <InsightsMiddleRow />
+      <InsightsPlatformTable />
     </div>
   );
 };
