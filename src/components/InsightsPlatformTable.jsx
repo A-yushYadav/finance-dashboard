@@ -65,65 +65,55 @@ const InsightsPlatformTable = () => {
     <div className="bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-4">
 
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold text-gray-800">Spending by Platform</h3>
           <p className="text-xs text-gray-400 mt-0.5">
             Breakdown of digital transactions across Indian services
           </p>
         </div>
-        <button className="flex items-center gap-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-lg text-xs font-medium text-gray-600 transition-all">
+        <button className="flex items-center gap-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-lg text-xs font-medium text-gray-600 transition-all self-start">
           <Download size={13} />
           Export Data
         </button>
       </div>
 
-      {/* Table */}
-      <div>
-        {/* Column Headers */}
+      {/* Desktop Table */}
+      <div className="hidden md:block">
         <div className="grid grid-cols-12 px-3 py-2 border-b border-gray-100">
-          <div className="col-span-3">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Platform</p>
-          </div>
-          <div className="col-span-3">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Category</p>
-          </div>
-          <div className="col-span-3">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Volume</p>
-          </div>
-          <div className="col-span-2 text-right">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Amount</p>
-          </div>
-          <div className="col-span-1 text-right">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Trend</p>
-          </div>
+          <div className="col-span-3"><p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Platform</p></div>
+          <div className="col-span-3"><p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Category</p></div>
+          <div className="col-span-3"><p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Volume</p></div>
+          <div className="col-span-2 text-right"><p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Amount</p></div>
+          <div className="col-span-1 text-right"><p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Trend</p></div>
         </div>
-
-        {/* Rows */}
         <div className="divide-y divide-gray-50">
           {platforms.map((platform, index) => (
-            <div
-              key={index}
-              className="grid grid-cols-12 px-3 py-3.5 hover:bg-gray-50 transition-all cursor-pointer items-center"
-            >
-              <div className="col-span-3">
-                <p className="text-sm font-medium text-gray-800">{platform.name}</p>
-              </div>
-              <div className="col-span-3">
-                <p className="text-sm text-gray-500">{platform.category}</p>
-              </div>
-              <div className="col-span-3">
-                <p className="text-sm text-gray-500">{platform.volume}</p>
-              </div>
-              <div className="col-span-2 text-right">
-                <p className="text-sm font-semibold text-gray-800">{platform.amount}</p>
-              </div>
-              <div className="col-span-1 flex justify-end">
-                <TrendBadge trend={platform.trend} trendType={platform.trendType} />
-              </div>
+            <div key={index} className="grid grid-cols-12 px-3 py-3.5 hover:bg-gray-50 transition-all cursor-pointer items-center">
+              <div className="col-span-3"><p className="text-sm font-medium text-gray-800">{platform.name}</p></div>
+              <div className="col-span-3"><p className="text-sm text-gray-500">{platform.category}</p></div>
+              <div className="col-span-3"><p className="text-sm text-gray-500">{platform.volume}</p></div>
+              <div className="col-span-2 text-right"><p className="text-sm font-semibold text-gray-800">{platform.amount}</p></div>
+              <div className="col-span-1 flex justify-end"><TrendBadge trend={platform.trend} trendType={platform.trendType} /></div>
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Mobile list */}
+      <div className="md:hidden flex flex-col divide-y divide-gray-100">
+        {platforms.map((platform, index) => (
+          <div key={index} className="flex items-center justify-between py-3">
+            <div>
+              <p className="text-sm font-semibold text-gray-800">{platform.name}</p>
+              <p className="text-xs text-gray-400 mt-0.5">{platform.category} • {platform.volume}</p>
+            </div>
+            <div className="flex flex-col items-end gap-1">
+              <p className="text-sm font-semibold text-gray-800">{platform.amount}</p>
+              <TrendBadge trend={platform.trend} trendType={platform.trendType} />
+            </div>
+          </div>
+        ))}
       </div>
 
     </div>

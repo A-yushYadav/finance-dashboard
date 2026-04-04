@@ -37,8 +37,8 @@ const TransactionTable = () => {
   return (
     <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
 
-      {/* Header */}
-      <div className="grid grid-cols-12 px-5 py-2.5 border-b border-gray-100 bg-gray-50">
+      {/* Desktop Header - hidden on mobile */}
+      <div className="hidden md:grid grid-cols-12 px-5 py-2.5 border-b border-gray-100 bg-gray-50">
         <div className="col-span-5">
           <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Merchant & Category</p>
         </div>
@@ -58,41 +58,55 @@ const TransactionTable = () => {
         {transactions.map((tx, index) => {
           const Icon = tx.icon;
           return (
-            <div
-              key={index}
-              className="grid grid-cols-12 px-5 py-3 hover:bg-gray-50 transition-all cursor-pointer items-center"
-            >
-              {/* Merchant */}
-              <div className="col-span-5 flex items-center gap-3">
-                <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${tx.iconBg}`}>
+            <div key={index} className="hover:bg-gray-50 transition-all cursor-pointer">
+
+              {/* Mobile layout */}
+              <div className="flex md:hidden items-center gap-3 px-4 py-3">
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${tx.iconBg}`}>
                   <Icon size={16} className={tx.iconColor} />
                 </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-800">{tx.name}</p>
-                  <p className="text-xs text-gray-400">{tx.category} • {tx.tag}</p>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-semibold text-gray-800 truncate">{tx.name}</p>
+                    <p className="text-sm font-bold text-gray-800 shrink-0">{tx.amount}</p>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 mt-0.5">
+                    <p className="text-xs text-gray-400 truncate">{tx.category} • {tx.date}</p>
+                    <p className={`text-[10px] font-semibold tracking-wider shrink-0 ${tx.statusColor}`}>
+                      {tx.status}
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              {/* Date */}
-              <div className="col-span-3">
-                <p className="text-sm text-gray-700">{tx.date}</p>
-                <p className="text-xs text-gray-400">{tx.time}</p>
+              {/* Desktop layout */}
+              <div className="hidden md:grid grid-cols-12 px-5 py-3 items-center">
+                <div className="col-span-5 flex items-center gap-3">
+                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${tx.iconBg}`}>
+                    <Icon size={16} className={tx.iconColor} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-gray-800">{tx.name}</p>
+                    <p className="text-xs text-gray-400">{tx.category} • {tx.tag}</p>
+                  </div>
+                </div>
+                <div className="col-span-3">
+                  <p className="text-sm text-gray-700">{tx.date}</p>
+                  <p className="text-xs text-gray-400">{tx.time}</p>
+                </div>
+                <div className="col-span-2">
+                  <span className="inline-flex items-center px-3 py-1 bg-gray-100 rounded-lg text-xs font-medium text-gray-600">
+                    {tx.method}
+                  </span>
+                </div>
+                <div className="col-span-2 text-right">
+                  <p className="text-sm font-bold text-gray-800">{tx.amount}</p>
+                  <p className={`text-[10px] font-semibold tracking-wider mt-0.5 ${tx.statusColor}`}>
+                    {tx.status}
+                  </p>
+                </div>
               </div>
 
-              {/* Method */}
-              <div className="col-span-2">
-                <span className="inline-flex items-center px-3 py-1 bg-gray-100 rounded-lg text-xs font-medium text-gray-600">
-                  {tx.method}
-                </span>
-              </div>
-
-              {/* Amount */}
-              <div className="col-span-2 text-right">
-                <p className="text-sm font-bold text-gray-800">{tx.amount}</p>
-                <p className={`text-[10px] font-semibold tracking-wider mt-0.5 ${tx.statusColor}`}>
-                  {tx.status}
-                </p>
-              </div>
             </div>
           );
         })}

@@ -21,11 +21,11 @@ const ACTIVE_COLOR = "#3B82F6";
 const INACTIVE_COLOR = "#BFDBFE";
 
 const DonutChart = ({ data }) => {
-  const size = 130;
+  const size = 110;
   const cx = size / 2;
   const cy = size / 2;
-  const radius = 48;
-  const innerRadius = 32;
+  const radius = 42;
+  const innerRadius = 28;
 
   let cumulative = 0;
   const slices = data.map((d) => {
@@ -63,8 +63,8 @@ const DonutChart = ({ data }) => {
           />
         );
       })}
-      <text x={cx} y={cy - 6} textAnchor="middle" fontSize="11" fill="#6B7280">Total</text>
-      <text x={cx} y={cy + 10} textAnchor="middle" fontSize="13" fontWeight="600" fill="#111827">100%</text>
+      <text x={cx} y={cy - 5} textAnchor="middle" fontSize="10" fill="#6B7280">Total</text>
+      <text x={cx} y={cy + 10} textAnchor="middle" fontSize="12" fontWeight="600" fill="#111827">100%</text>
     </svg>
   );
 };
@@ -94,44 +94,31 @@ const SpendingAnalytics = () => {
         </span>
       </div>
 
-      {/* Charts row */}
-      <div className="flex gap-6 flex-1">
+      {/* Charts — stack on mobile, side by side on md+ */}
+      <div className="flex flex-col md:flex-row gap-4 md:gap-6 flex-1">
 
         {/* Bar Chart */}
-        <div className="flex-1 flex flex-col gap-2">
+        <div className="flex-1 flex flex-col gap-2 min-w-0">
           <p className="text-xs text-gray-400 font-medium tracking-wide uppercase">Monthly Trend</p>
-          <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={monthlyData} barSize={24} margin={{ top: 8, right: 0, left: -28, bottom: 0 }}>
-              <XAxis
-                dataKey="month"
-                axisLine={false}
-                tickLine={false}
-                tick={{ fontSize: 11, fill: "#9CA3AF" }}
-              />
-              <YAxis
-                axisLine={false}
-                tickLine={false}
-                tick={{ fontSize: 10, fill: "#9CA3AF" }}
-                tickFormatter={(v) => `${v / 1000}k`}
-              />
+          <ResponsiveContainer width="100%" height={180}>
+            <BarChart data={monthlyData} barSize={20} margin={{ top: 8, right: 0, left: -28, bottom: 0 }}>
+              <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: "#9CA3AF" }} />
+              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: "#9CA3AF" }} tickFormatter={(v) => `${v / 1000}k`} />
               <Tooltip content={<CustomTooltip />} cursor={false} />
               <Bar dataKey="amount" radius={[6, 6, 0, 0]}>
                 {monthlyData.map((entry, index) => (
-                  <Cell
-                    key={index}
-                    fill={entry.amount === maxAmount ? ACTIVE_COLOR : INACTIVE_COLOR}
-                  />
+                  <Cell key={index} fill={entry.amount === maxAmount ? ACTIVE_COLOR : INACTIVE_COLOR} />
                 ))}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        {/* Divider */}
-        <div className="w-px bg-gray-100 self-stretch" />
+        {/* Divider - horizontal on mobile, vertical on desktop */}
+        <div className="h-px md:h-auto md:w-px bg-gray-100" />
 
         {/* Donut Chart */}
-        <div className="flex flex-col gap-2 items-center justify-center min-w-[160px]">
+        <div className="flex flex-col gap-2 items-center md:items-start justify-center md:min-w-[160px]">
           <p className="text-xs text-gray-400 font-medium tracking-wide uppercase self-start">Payment Modes</p>
           <div className="flex items-center gap-4">
             <DonutChart data={paymentModes} />

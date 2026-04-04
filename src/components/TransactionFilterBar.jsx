@@ -9,10 +9,10 @@ const FilterDropdown = ({ icon: Icon, label, options }) => {
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50 transition-all"
+        className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50 transition-all whitespace-nowrap"
       >
         <Icon size={15} className="text-gray-400" />
-        <span>{selected}</span>
+        <span className="hidden sm:inline">{selected}</span>
         <ChevronDown size={14} className={`text-gray-400 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
 
@@ -37,10 +37,10 @@ const FilterDropdown = ({ icon: Icon, label, options }) => {
 
 const TransactionFilterBar = () => {
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3">
 
-      {/* Left: Filter dropdowns */}
-      <div className="flex flex-wrap items-center gap-3 flex-1">
+      {/* Filter dropdowns */}
+      <div className="flex flex-wrap items-center gap-2 flex-1">
         <FilterDropdown
           icon={Calendar}
           label="Last 30 Days"
@@ -58,16 +58,17 @@ const TransactionFilterBar = () => {
         />
       </div>
 
-      {/* Right: Action buttons */}
-      <div className="flex items-center gap-3">
-        <button className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50 transition-all font-medium">
+      {/* Action buttons */}
+      <div className="flex items-center gap-2 w-full sm:w-auto">
+        <button className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50 transition-all font-medium whitespace-nowrap">
           <Download size={15} className="text-gray-500" />
-          Download Statement
+          <span className="hidden sm:inline">Download Statement</span>
+          <span className="sm:hidden">Export</span>
         </button>
-
-        <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-semibold transition-all">
+        <button className="flex items-center gap-2 px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-semibold transition-all whitespace-nowrap">
           <Plus size={15} />
-          Add Transaction
+          <span className="hidden sm:inline">Add Transaction</span>
+          <span className="sm:hidden">Add</span>
         </button>
       </div>
 

@@ -1,17 +1,27 @@
 import { useState } from "react";
-import { Bell, HelpCircle, Search } from "lucide-react";
+import { Bell, HelpCircle, Search, Menu } from "lucide-react";
 
-const Navbar = ({ activePage = "Dashboard" }) => {
+const Navbar = ({ activePage = "Dashboard", onMenuClick }) => {
   const [role] = useState("Admin");
 
   return (
-    <div className="flex justify-between items-center px-8 py-3 bg-white shadow-sm">
+    <div className="flex justify-between items-center px-4 md:px-8 py-3 bg-white shadow-sm shrink-0">
 
-      {/* Left: Page title + Search */}
-      <div className="flex items-center gap-6 w-full max-w-lg">
-        <h2 className="text-xl font-bold text-gray-900 shrink-0">{activePage}</h2>
+      {/* Left: Hamburger (mobile) + Page title + Search */}
+      <div className="flex items-center gap-3 md:gap-6 w-full max-w-lg">
 
-        <div className="relative w-full">
+        {/* Hamburger - only on mobile */}
+        <button
+          onClick={onMenuClick}
+          className="md:hidden p-1.5 rounded-lg hover:bg-gray-100 transition-all shrink-0"
+        >
+          <Menu size={20} className="text-gray-600" />
+        </button>
+
+        <h2 className="text-lg md:text-xl font-bold text-gray-900 shrink-0">{activePage}</h2>
+
+        {/* Search - hidden on small mobile, visible from sm up */}
+        <div className="relative w-full hidden sm:block">
           <input
             type="text"
             placeholder={`Search ${activePage.toLowerCase()}...`}
@@ -21,28 +31,29 @@ const Navbar = ({ activePage = "Dashboard" }) => {
         </div>
       </div>
 
-      {/* Right: Role + icons + profile */}
-      <div className="flex items-center gap-4 shrink-0">
+      {/* Right: icons + profile */}
+      <div className="flex items-center gap-2 md:gap-4 shrink-0">
 
-        {/* Role badge */}
-        <div className="text-xs font-semibold text-gray-500 tracking-widest uppercase">
+        {/* Role badge - hidden on mobile */}
+        <div className="hidden lg:block text-xs font-semibold text-gray-500 tracking-widest uppercase">
           Role: {role}
         </div>
 
-        {/* Bell with notification dot */}
+        {/* Bell */}
         <button className="relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 transition-all">
           <Bell size={18} className="text-gray-500" />
           <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-orange-400 rounded-full" />
         </button>
 
-        {/* Help */}
-        <button className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 transition-all">
+        {/* Help - hidden on mobile */}
+        <button className="hidden sm:flex w-9 h-9 items-center justify-center rounded-full hover:bg-gray-100 transition-all">
           <HelpCircle size={18} className="text-gray-500" />
         </button>
 
         {/* Profile */}
-        <div className="flex items-center gap-2.5">
-          <div className="text-right">
+        <div className="flex items-center gap-2">
+          {/* Name - hidden on mobile */}
+          <div className="hidden md:block text-right">
             <p className="text-sm font-semibold text-gray-800">Arjun Mehta</p>
             <p className="text-xs text-gray-400 uppercase tracking-wide">Role: Admin</p>
           </div>
