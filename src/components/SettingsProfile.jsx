@@ -17,8 +17,8 @@ const SettingsProfile = () => {
 
       {/* Name + email */}
       <div className="text-center">
-        <p className="text-base font-bold text-gray-900">Alex Mercer</p>
-        <p className="text-xs text-gray-400">alex.mercer@example.com</p>
+        <p className="text-base font-bold text-gray-900">Arjun Mehta</p>
+        <p className="text-xs text-gray-400">arjun.mehta@example.com</p>
       </div>
 
       {/* Details */}
